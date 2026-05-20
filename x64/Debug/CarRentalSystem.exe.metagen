@@ -1,0 +1,507 @@
+ImageRuntimeVersion: v4.0.30319
+Assembly CarRentalSystem, Version=0.0.*, Culture=Invariant Language (Invariant Country): 
+	hash=SHA1, flags=PublicKey
+Assembly mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly MySql.Data, Version=8.0.30.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d: 
+	hash=None, flags=None
+Assembly System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a: 
+	hash=None, flags=None
+Assembly System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Class CarRentalSystem.Database.DatabaseManager: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  Methods:
+    GetInstance(): PrivateScope, Public, Static, HideBySig
+    SetConnectionString(String, String, String, String, String): PrivateScope, Public, HideBySig
+    GetConnectionString(): PrivateScope, Public, HideBySig
+    TestConnection(): PrivateScope, Public, HideBySig
+    ExecuteQuery(String, Dictionary`2): PrivateScope, Public, HideBySig
+    ExecuteQuery(String): PrivateScope, Public, HideBySig
+    ExecuteNonQuery(String, Dictionary`2): PrivateScope, Public, HideBySig
+    ExecuteNonQuery(String): PrivateScope, Public, HideBySig
+    ExecuteScalar(String, Dictionary`2): PrivateScope, Public, HideBySig
+Class CarRentalSystem.Data.ModelMapper: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Methods:
+    HasColumn(DataRow, String): PrivateScope, Public, Static, HideBySig
+    GetString(DataRow, String, String): PrivateScope, Public, Static, HideBySig
+    GetInt32(DataRow, String, Int32): PrivateScope, Public, Static, HideBySig
+    GetDouble(DataRow, String, Double): PrivateScope, Public, Static, HideBySig
+    GetDateTime(DataRow, String): PrivateScope, Public, Static, HideBySig
+    GetNullableDateTime(DataRow, String): PrivateScope, Public, Static, HideBySig
+    GetBool(DataRow, String, Boolean(HasFieldMarshal)): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Models.UserRole: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Fields:
+    System.String Admin : Public, Static, InitOnly
+    System.String Customer : Public, Static, InitOnly
+  Methods:
+    IsAdmin(String): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Models.CarStatus: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Fields:
+    System.String Available : Public, Static, InitOnly
+    System.String Rented : Public, Static, InitOnly
+    System.String UnderRepair : Public, Static, InitOnly
+    System.String Sold : Public, Static, InitOnly
+Class CarRentalSystem.Models.CarListingType: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Fields:
+    System.String Rental : Public, Static, InitOnly
+    System.String Sale : Public, Static, InitOnly
+    System.String Both : Public, Static, InitOnly
+  Methods:
+    SupportsRental(String): PrivateScope, Public, Static, HideBySig
+    SupportsSale(String): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Models.RentalStatus: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Fields:
+    System.String Active : Public, Static, InitOnly
+    System.String Completed : Public, Static, InitOnly
+    System.String Cancelled : Public, Static, InitOnly
+Class CarRentalSystem.Models.RepairStatus: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Fields:
+    System.String Open : Public, Static, InitOnly
+    System.String InProgress : Public, Static, InitOnly
+    System.String Done : Public, Static, InitOnly
+    System.String Delivered : Public, Static, InitOnly
+Class CarRentalSystem.Models.TransactionStatus: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Fields:
+    System.String Pending : Public, Static, InitOnly
+    System.String Paid : Public, Static, InitOnly
+    System.String Overdue : Public, Static, InitOnly
+Class CarRentalSystem.Models.TransactionType: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Fields:
+    System.String Rental : Public, Static, InitOnly
+    System.String Repair : Public, Static, InitOnly
+    System.String Sale : Public, Static, InitOnly
+Class CarRentalSystem.Models.PaymentMethod: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Fields:
+    System.String Cash : Public, Static, InitOnly
+    System.String Card : Public, Static, InitOnly
+    System.String Instapay : Public, Static, InitOnly
+Class CarRentalSystem.Models.User: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.DateTime CreatedAt 'get set' : 
+    System.String Role 'get set' : 
+    System.String PasswordHash 'get set' : 
+    System.String Username 'get set' : 
+    Int32 UserID 'get set' : 
+  Methods:
+    get_UserID(): PrivateScope, Public, HideBySig, SpecialName
+    set_UserID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_Username(): PrivateScope, Public, HideBySig, SpecialName
+    set_Username(String): PrivateScope, Public, HideBySig, SpecialName
+    get_PasswordHash(): PrivateScope, Public, HideBySig, SpecialName
+    set_PasswordHash(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Role(): PrivateScope, Public, HideBySig, SpecialName
+    set_Role(String): PrivateScope, Public, HideBySig, SpecialName
+    get_CreatedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_CreatedAt(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    IsAdmin(): PrivateScope, Public, HideBySig
+    FromDataRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Data.UserRepository: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Methods:
+    FindByUsername(String): PrivateScope, Public, Static, HideBySig
+    RegisterCustomer(String, String, String, String, String): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Utils.HashUtils: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Methods:
+    ComputeSHA256(String): PrivateScope, Public, Static, HideBySig
+    VerifyHash(String, String): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Utils.ImageUtils: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Methods:
+    LoadSafeImage(String): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Forms.RegisterForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class CarRentalSystem.Models.Setting: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.String Value 'get set' : 
+    System.String Key 'get set' : 
+  Methods:
+    get_Key(): PrivateScope, Public, HideBySig, SpecialName
+    set_Key(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Value(): PrivateScope, Public, HideBySig, SpecialName
+    set_Value(String): PrivateScope, Public, HideBySig, SpecialName
+    FromDataRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Models.AppSettings: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Fields:
+    System.String CompanyName : Public, Static, InitOnly
+    System.String CompanyPhone : Public, Static, InitOnly
+    System.String CompanyAddress : Public, Static, InitOnly
+    System.String Currency : Public, Static, InitOnly
+    System.String Theme : Public, Static, InitOnly
+    System.String DbVersion : Public, Static, InitOnly
+Class CarRentalSystem.Models.Transaction: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.String CustomerName 'get set' : 
+    System.DateTime UpdatedAt 'get set' : 
+    System.DateTime CreatedAt 'get set' : 
+    System.String Notes 'get set' : 
+    System.Nullable`1[System.DateTime] PaidAt 'get set' : 
+    System.String Status 'get set' : 
+    System.String Method 'get set' : 
+    Double Amount 'get set' : 
+    System.String RelatedType 'get set' : 
+    Int32 RelatedID 'get set' : 
+    Int32 CustomerID 'get set' : 
+    Int32 TransactionID 'get set' : 
+  Methods:
+    get_TransactionID(): PrivateScope, Public, HideBySig, SpecialName
+    set_TransactionID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_CustomerID(): PrivateScope, Public, HideBySig, SpecialName
+    set_CustomerID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_RelatedID(): PrivateScope, Public, HideBySig, SpecialName
+    set_RelatedID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_RelatedType(): PrivateScope, Public, HideBySig, SpecialName
+    set_RelatedType(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Amount(): PrivateScope, Public, HideBySig, SpecialName
+    set_Amount(Double): PrivateScope, Public, HideBySig, SpecialName
+    get_Method(): PrivateScope, Public, HideBySig, SpecialName
+    set_Method(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Status(): PrivateScope, Public, HideBySig, SpecialName
+    set_Status(String): PrivateScope, Public, HideBySig, SpecialName
+    get_PaidAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_PaidAt(Nullable`1): PrivateScope, Public, HideBySig, SpecialName
+    get_Notes(): PrivateScope, Public, HideBySig, SpecialName
+    set_Notes(String): PrivateScope, Public, HideBySig, SpecialName
+    get_CreatedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_CreatedAt(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_UpdatedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_UpdatedAt(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_CustomerName(): PrivateScope, Public, HideBySig, SpecialName
+    set_CustomerName(String): PrivateScope, Public, HideBySig, SpecialName
+    IsPaid(): PrivateScope, Public, HideBySig
+    GetDisplayType(): PrivateScope, Public, HideBySig
+    FromDataRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Models.DashboardMetrics: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    Double TotalPaidRevenue 'get set' : 
+    Int32 PendingRepairs 'get set' : 
+    Int32 ActiveRentals 'get set' : 
+    Int32 TotalCars 'get set' : 
+  Methods:
+    get_TotalCars(): PrivateScope, Public, HideBySig, SpecialName
+    set_TotalCars(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_ActiveRentals(): PrivateScope, Public, HideBySig, SpecialName
+    set_ActiveRentals(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_PendingRepairs(): PrivateScope, Public, HideBySig, SpecialName
+    set_PendingRepairs(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_TotalPaidRevenue(): PrivateScope, Public, HideBySig, SpecialName
+    set_TotalPaidRevenue(Double): PrivateScope, Public, HideBySig, SpecialName
+Class CarRentalSystem.Models.Car: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.DateTime UpdatedAt 'get set' : 
+    System.DateTime AddedAt 'get set' : 
+    System.String Description 'get set' : 
+    System.String Transmission 'get set' : 
+    System.String FuelType 'get set' : 
+    Int32 Mileage 'get set' : 
+    System.String ImagePath 'get set' : 
+    System.String Status 'get set' : 
+    Double SalePrice 'get set' : 
+    Double DailyRate 'get set' : 
+    System.String ListingType 'get set' : 
+    System.String Category 'get set' : 
+    System.String VIN 'get set' : 
+    System.String PlateNo 'get set' : 
+    System.String Color 'get set' : 
+    Int32 CarYear 'get set' : 
+    System.String Model 'get set' : 
+    System.String Brand 'get set' : 
+    Int32 CarID 'get set' : 
+  Methods:
+    get_CarID(): PrivateScope, Public, HideBySig, SpecialName
+    set_CarID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_Brand(): PrivateScope, Public, HideBySig, SpecialName
+    set_Brand(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Model(): PrivateScope, Public, HideBySig, SpecialName
+    set_Model(String): PrivateScope, Public, HideBySig, SpecialName
+    get_CarYear(): PrivateScope, Public, HideBySig, SpecialName
+    set_CarYear(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_Color(): PrivateScope, Public, HideBySig, SpecialName
+    set_Color(String): PrivateScope, Public, HideBySig, SpecialName
+    get_PlateNo(): PrivateScope, Public, HideBySig, SpecialName
+    set_PlateNo(String): PrivateScope, Public, HideBySig, SpecialName
+    get_VIN(): PrivateScope, Public, HideBySig, SpecialName
+    set_VIN(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Category(): PrivateScope, Public, HideBySig, SpecialName
+    set_Category(String): PrivateScope, Public, HideBySig, SpecialName
+    get_ListingType(): PrivateScope, Public, HideBySig, SpecialName
+    set_ListingType(String): PrivateScope, Public, HideBySig, SpecialName
+    get_DailyRate(): PrivateScope, Public, HideBySig, SpecialName
+    set_DailyRate(Double): PrivateScope, Public, HideBySig, SpecialName
+    get_SalePrice(): PrivateScope, Public, HideBySig, SpecialName
+    set_SalePrice(Double): PrivateScope, Public, HideBySig, SpecialName
+    get_Status(): PrivateScope, Public, HideBySig, SpecialName
+    set_Status(String): PrivateScope, Public, HideBySig, SpecialName
+    get_ImagePath(): PrivateScope, Public, HideBySig, SpecialName
+    set_ImagePath(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Mileage(): PrivateScope, Public, HideBySig, SpecialName
+    set_Mileage(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_FuelType(): PrivateScope, Public, HideBySig, SpecialName
+    set_FuelType(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Transmission(): PrivateScope, Public, HideBySig, SpecialName
+    set_Transmission(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Description(): PrivateScope, Public, HideBySig, SpecialName
+    set_Description(String): PrivateScope, Public, HideBySig, SpecialName
+    get_AddedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_AddedAt(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_UpdatedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_UpdatedAt(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    GetFullName(): PrivateScope, Public, HideBySig
+    GetPriceSummary(): PrivateScope, Public, HideBySig
+    IsAvailable(): PrivateScope, Public, HideBySig
+    CanRent(): PrivateScope, Public, HideBySig
+    CanBuy(): PrivateScope, Public, HideBySig
+    FromDataRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Data.CarRepository: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Methods:
+    Search(String, String): PrivateScope, Public, Static, HideBySig
+    GetById(Int32): PrivateScope, Public, Static, HideBySig
+    UpdateStatus(Int32, String): PrivateScope, Public, Static, HideBySig
+    GetDailyRate(Int32): PrivateScope, Public, Static, HideBySig
+    Insert(Car): PrivateScope, Public, Static, HideBySig
+    CountAll(): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Models.Rental: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.String PlateNo 'get set' : 
+    System.String CarTitle 'get set' : 
+    System.String CustomerName 'get set' : 
+    System.DateTime UpdatedAt 'get set' : 
+    System.DateTime CreatedAt 'get set' : 
+    System.String Notes 'get set' : 
+    System.String Status 'get set' : 
+    Double TotalCost 'get set' : 
+    System.DateTime EndDate 'get set' : 
+    System.DateTime StartDate 'get set' : 
+    Int32 CarID 'get set' : 
+    Int32 CustomerID 'get set' : 
+    Int32 RentalID 'get set' : 
+  Methods:
+    get_RentalID(): PrivateScope, Public, HideBySig, SpecialName
+    set_RentalID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_CustomerID(): PrivateScope, Public, HideBySig, SpecialName
+    set_CustomerID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_CarID(): PrivateScope, Public, HideBySig, SpecialName
+    set_CarID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_StartDate(): PrivateScope, Public, HideBySig, SpecialName
+    set_StartDate(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_EndDate(): PrivateScope, Public, HideBySig, SpecialName
+    set_EndDate(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_TotalCost(): PrivateScope, Public, HideBySig, SpecialName
+    set_TotalCost(Double): PrivateScope, Public, HideBySig, SpecialName
+    get_Status(): PrivateScope, Public, HideBySig, SpecialName
+    set_Status(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Notes(): PrivateScope, Public, HideBySig, SpecialName
+    set_Notes(String): PrivateScope, Public, HideBySig, SpecialName
+    get_CreatedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_CreatedAt(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_UpdatedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_UpdatedAt(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_CustomerName(): PrivateScope, Public, HideBySig, SpecialName
+    set_CustomerName(String): PrivateScope, Public, HideBySig, SpecialName
+    get_CarTitle(): PrivateScope, Public, HideBySig, SpecialName
+    set_CarTitle(String): PrivateScope, Public, HideBySig, SpecialName
+    get_PlateNo(): PrivateScope, Public, HideBySig, SpecialName
+    set_PlateNo(String): PrivateScope, Public, HideBySig, SpecialName
+    GetDurationDays(): PrivateScope, Public, HideBySig
+    GetDurationStr(): PrivateScope, Public, HideBySig
+    IsActive(): PrivateScope, Public, HideBySig
+    FromDataRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Data.RentalRepository: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Methods:
+    Create(Int32, Int32, DateTime, DateTime, Double): PrivateScope, Public, Static, HideBySig
+    CountActive(): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Models.RepairPart: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    Double UnitCost 'get set' : 
+    Int32 Quantity 'get set' : 
+    System.String PartName 'get set' : 
+    Int32 OrderID 'get set' : 
+    Int32 PartID 'get set' : 
+  Methods:
+    get_PartID(): PrivateScope, Public, HideBySig, SpecialName
+    set_PartID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_OrderID(): PrivateScope, Public, HideBySig, SpecialName
+    set_OrderID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_PartName(): PrivateScope, Public, HideBySig, SpecialName
+    set_PartName(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Quantity(): PrivateScope, Public, HideBySig, SpecialName
+    set_Quantity(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_UnitCost(): PrivateScope, Public, HideBySig, SpecialName
+    set_UnitCost(Double): PrivateScope, Public, HideBySig, SpecialName
+    GetTotal(): PrivateScope, Public, HideBySig
+    FromDataRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Models.RepairOrder: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.Collections.Generic.List`1[CarRentalSystem.Models.RepairPart] Parts 'get set' : 
+    System.String TechnicianName 'get set' : 
+    System.String PlateNo 'get set' : 
+    System.String CustomerName 'get set' : 
+    System.DateTime UpdatedAt 'get set' : 
+    System.Nullable`1[System.DateTime] ClosedAt 'get set' : 
+    System.DateTime OpenedAt 'get set' : 
+    Double FinalCost 'get set' : 
+    Double EstimatedCost 'get set' : 
+    System.String Status 'get set' : 
+    Int32 TechnicianID 'get set' : 
+    System.String Description 'get set' : 
+    System.String ServiceType 'get set' : 
+    Int32 CarID 'get set' : 
+    Int32 CustomerID 'get set' : 
+    Int32 OrderID 'get set' : 
+  Methods:
+    get_OrderID(): PrivateScope, Public, HideBySig, SpecialName
+    set_OrderID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_CustomerID(): PrivateScope, Public, HideBySig, SpecialName
+    set_CustomerID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_CarID(): PrivateScope, Public, HideBySig, SpecialName
+    set_CarID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_ServiceType(): PrivateScope, Public, HideBySig, SpecialName
+    set_ServiceType(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Description(): PrivateScope, Public, HideBySig, SpecialName
+    set_Description(String): PrivateScope, Public, HideBySig, SpecialName
+    get_TechnicianID(): PrivateScope, Public, HideBySig, SpecialName
+    set_TechnicianID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_Status(): PrivateScope, Public, HideBySig, SpecialName
+    set_Status(String): PrivateScope, Public, HideBySig, SpecialName
+    get_EstimatedCost(): PrivateScope, Public, HideBySig, SpecialName
+    set_EstimatedCost(Double): PrivateScope, Public, HideBySig, SpecialName
+    get_FinalCost(): PrivateScope, Public, HideBySig, SpecialName
+    set_FinalCost(Double): PrivateScope, Public, HideBySig, SpecialName
+    get_OpenedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_OpenedAt(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_ClosedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_ClosedAt(Nullable`1): PrivateScope, Public, HideBySig, SpecialName
+    get_UpdatedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_UpdatedAt(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_CustomerName(): PrivateScope, Public, HideBySig, SpecialName
+    set_CustomerName(String): PrivateScope, Public, HideBySig, SpecialName
+    get_PlateNo(): PrivateScope, Public, HideBySig, SpecialName
+    set_PlateNo(String): PrivateScope, Public, HideBySig, SpecialName
+    get_TechnicianName(): PrivateScope, Public, HideBySig, SpecialName
+    set_TechnicianName(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Parts(): PrivateScope, Public, HideBySig, SpecialName
+    set_Parts(List`1): PrivateScope, Public, HideBySig, SpecialName
+    GetPartsTotal(): PrivateScope, Public, HideBySig
+    IsOpen(): PrivateScope, Public, HideBySig
+    FromDataRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Data.RepairRepository: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Methods:
+    GetAllForAdmin(): PrivateScope, Public, Static, HideBySig
+    GetByUserId(Int32): PrivateScope, Public, Static, HideBySig
+    GetById(Int32): PrivateScope, Public, Static, HideBySig
+    GetParts(Int32): PrivateScope, Public, Static, HideBySig
+    UpdateStatus(Int32, String): PrivateScope, Public, Static, HideBySig
+    CountPending(): PrivateScope, Public, Static, HideBySig
+    Create(Int32, Int32, String, String, Double): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Data.TransactionRepository: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Methods:
+    GetAllForAdmin(): PrivateScope, Public, Static, HideBySig
+    GetByUserId(Int32): PrivateScope, Public, Static, HideBySig
+    Create(Int32, Int32, String, Double): PrivateScope, Public, Static, HideBySig
+    GetTotalPaidRevenue(): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Data.SettingsRepository: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Methods:
+    GetAll(): PrivateScope, Public, Static, HideBySig
+    Get(String, String): PrivateScope, Public, Static, HideBySig
+    Set(String, String): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Data.DashboardRepository: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Methods:
+    LoadAdminMetrics(): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Models.Customer: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    System.String Username 'get set' : 
+    System.DateTime UpdatedAt 'get set' : 
+    System.DateTime CreatedAt 'get set' : 
+    Int32 Points 'get set' : 
+    System.String LicenseNo 'get set' : 
+    System.String Address 'get set' : 
+    System.String Email 'get set' : 
+    System.String NationalID 'get set' : 
+    System.String Phone 'get set' : 
+    System.String FullName 'get set' : 
+    Int32 UserID 'get set' : 
+    Int32 CustomerID 'get set' : 
+  Methods:
+    get_CustomerID(): PrivateScope, Public, HideBySig, SpecialName
+    set_CustomerID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_UserID(): PrivateScope, Public, HideBySig, SpecialName
+    set_UserID(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_FullName(): PrivateScope, Public, HideBySig, SpecialName
+    set_FullName(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Phone(): PrivateScope, Public, HideBySig, SpecialName
+    set_Phone(String): PrivateScope, Public, HideBySig, SpecialName
+    get_NationalID(): PrivateScope, Public, HideBySig, SpecialName
+    set_NationalID(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Email(): PrivateScope, Public, HideBySig, SpecialName
+    set_Email(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Address(): PrivateScope, Public, HideBySig, SpecialName
+    set_Address(String): PrivateScope, Public, HideBySig, SpecialName
+    get_LicenseNo(): PrivateScope, Public, HideBySig, SpecialName
+    set_LicenseNo(String): PrivateScope, Public, HideBySig, SpecialName
+    get_Points(): PrivateScope, Public, HideBySig, SpecialName
+    set_Points(Int32): PrivateScope, Public, HideBySig, SpecialName
+    get_CreatedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_CreatedAt(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_UpdatedAt(): PrivateScope, Public, HideBySig, SpecialName
+    set_UpdatedAt(DateTime): PrivateScope, Public, HideBySig, SpecialName
+    get_Username(): PrivateScope, Public, HideBySig, SpecialName
+    set_Username(String): PrivateScope, Public, HideBySig, SpecialName
+    IsValid(): PrivateScope, Public, HideBySig
+    FromDataRow(DataRow): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Data.CustomerRepository: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Methods:
+    GetByUserId(Int32): PrivateScope, Public, Static, HideBySig
+    GetCustomerIdByUserId(Int32): PrivateScope, Public, Static, HideBySig
+    GetAll(): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Forms.RentalForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(Int32, Int32, System.String): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class CarRentalSystem.Forms.CarDetailForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(Int32, Int32, System.String): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class CarRentalSystem.Forms.AddCarForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class CarRentalSystem.Forms.ShowroomForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(Int32, System.String): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class CarRentalSystem.Data.GridBinder: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Methods:
+    ToGrid(List`1, Boolean(HasFieldMarshal)): PrivateScope, Public, Static, HideBySig
+    ToGrid(List`1, Boolean(HasFieldMarshal)): PrivateScope, Public, Static, HideBySig
+Class CarRentalSystem.Forms.RepairOrderForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(Int32, System.String): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class CarRentalSystem.Forms.NewRepairOrderForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class CarRentalSystem.Forms.RepairShopForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(Int32, System.String): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class CarRentalSystem.Forms.TransactionsForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(Int32, System.String): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class CarRentalSystem.Forms.SettingsForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class CarRentalSystem.Forms.DashboardForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(Int32, System.String): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class CarRentalSystem.Forms.LoginForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
